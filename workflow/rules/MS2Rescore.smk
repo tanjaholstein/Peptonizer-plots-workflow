@@ -4,9 +4,10 @@ def InputMod(name, unimod_accession, mass_shift, amino_acid, n_term, c_term):
     return '{"name":"'+name+'", "unimod_accession":'+str(unimod_accession)+', "mass_shift":'+str(mass_shift)+', "amino_acid":'+str(amino_acid)+', "n_term":'+str(n_term)+', "c_term":'+str(c_term)+'},'
 
 rule createMS2RescoreConfig:
-    input: ExperimentDir+'{spectrum_name}/Xtandem/tandem.output.xml'
+    input:
+        ExperimentDir + '{spectrum_name}/Sage/results.sage.tsv'
     output:
-        ExperimentDir+'{spectrum_name}/ms2rescore/config.json'
+        ExperimentDir + '{spectrum_name}/ms2rescore/config.json'
     run:
         f_out = open(output[0], "w")
 
@@ -38,8 +39,8 @@ rule createMS2RescoreConfig:
         lines.append('"rescoring_engine":{')
         lines.append('"percolator":{')
         lines.append('}},')
-        lines.append('"psm_file_type" : "xtandem" ,')
-        lines.append('"id_decoy_pattern": "DECOY"')
+        lines.append('"psm_file_type" : "sage" ,')
+        lines.append('"id_decoy_pattern": "rev_"')
         lines.append('}}')
 
         f_out.writelines([line + "\n" for line in lines])
