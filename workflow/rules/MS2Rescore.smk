@@ -5,7 +5,7 @@ def InputMod(name, unimod_accession, mass_shift, amino_acid, n_term, c_term):
 
 rule createMS2RescoreConfig:
     input:
-        ExperimentDir + '{spectrum_name}/Sage/results.sage.tsv'
+        ExperimentDir + '{spectrum_name}/Sage/results.sage.slim.tsv'
     output:
         ExperimentDir + '{spectrum_name}/ms2rescore/config.json'
     run:
@@ -22,7 +22,7 @@ rule createMS2RescoreConfig:
         lines.append('}')
         lines.append('},')
         lines.append('"psm_id_pattern":"'+SpectrumTitlePattern+'",')
-        lines.append('"spectrum_id_pattern": null ,')
+        lines.append('"spectrum_id_pattern": "'+SpectrumTitlePattern+'",')
         lines.append('"modification_mapping":{')
         lines.append('"+57":"Carbamidomethyl",')
         lines.append('"+15.99":"Oxidation",')
@@ -49,11 +49,11 @@ rule createMS2RescoreConfig:
 
 rule RunMS2Rescore:
     input:
-        ExperimentDir+'{spectrum_name}/Xtandem/tandem.output.xml',
+        ExperimentDir + "{spectrum_name}/Sage/results.sage.tsv",
         ExperimentDir+'{spectrum_name}/ms2rescore/config.json',
         SpectraDir+'{spectrum_name}.mgf',
-        InputDB
-    conda: 'envs/graphenv.yml'
+        DatabaseDirectory+ReferenceDBName+'.fasta' #should be the same DB as used for the search
+    conda: 'envs/ms2rescore.yml'
     log: ExperimentDir+'{spectrum_name}/ms2rescore/ms2rescore.log'
     params: OutputName = ExperimentDir+'{spectrum_name}/ms2rescore/rescored/rescored'
     output: ExperimentDir+'{spectrum_name}/ms2rescore/rescored/rescored.psms.tsv'

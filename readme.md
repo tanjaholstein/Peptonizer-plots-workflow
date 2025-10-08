@@ -285,7 +285,7 @@ Distributed under the MIT License. See `LICENSE.txt` for more information.
 <!-- CONTACT -->
 ## Contact
 
-Tanja Holstein - [@HolsteinTanja](https://twitter.com/HolsteinTanja) - tanja.holstein@ugent.be <br>
+Tanja Holstein - tanja.holstein@ugent.be <br>
 Pieter Verschaffelt - pieter.verschaffelt@ugent.be
 
 <p align="right">(<a href="#top">back to top</a>)</p>

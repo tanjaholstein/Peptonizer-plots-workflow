@@ -1,0 +1,10 @@
+name: ms2rescore-env
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.9
+  - pip
+  - pip:
+      - ms2rescore

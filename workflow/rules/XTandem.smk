@@ -1,8 +1,7 @@
 ### X!Tandem ###
 import os
 
-SpectraNames = [os.path.split(path)[1][:-4] for path in InputSpectra]
-SpectraDir = os.path.split(InputSpectra[0])[0]+'/'
+
 # create input note string
 def input_note(label, value):
     return "<note type=\"input\" label=\"" + str(label) + "\">" + str(value) + "</note>"

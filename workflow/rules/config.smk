@@ -70,3 +70,7 @@ SimilarityThreshold = config['SimilarityThreshold']
 
 #BiomassContributionPlotting
 PosteriorThreshold = config['PosteriorThreshold']
+
+
+SpectraNames = [os.path.split(path)[1][:-4] for path in InputSpectra]
+SpectraDir = os.path.split(InputSpectra[0])[0]+'/'
